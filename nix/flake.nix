@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
-    nixpkgs-codex.url = "github:NixOS/nixpkgs/master";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,6 +19,8 @@
   };
 
   outputs = { self, nixpkgs, home-manager, ... } @ inputs: {
+    packages.x86_64-linux.codex = nixpkgs.legacyPackages.x86_64-linux.callPackage ./packages/codex.nix { };
+
     nixosConfigurations = {
       laptop = nixpkgs.lib.nixosSystem {
         specialArgs = {

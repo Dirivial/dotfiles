@@ -51,7 +51,7 @@ in
     bitwarden-desktop
     bmaptool
     brightnessctl
-    inputs.nixpkgs-codex.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
+    inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.codex
     cursor-clip
     gimp
     limitedChrome
