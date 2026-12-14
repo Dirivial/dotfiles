@@ -139,12 +139,29 @@ in
 
   services.ssh-agent.enable = true;
 
+  # Started on demand by codex-ssh unlock; the key is never loaded into the
+  # normal login agent or copied into the microVM.
+  systemd.user.services.codex-ssh-agent = {
+    Unit.Description = "Dedicated SSH agent for the Codex microVM";
+    Service = {
+      ExecStart = "${pkgs.openssh}/bin/ssh-agent -D -a %t/codex-ssh-agent/agent.sock";
+      # ForwardAgent needs an explicit path with our OpenSSH version. The
+      # socket itself stays in the private, automatically cleaned runtime dir.
+      ExecStartPost = "${pkgs.coreutils}/bin/ln -sfnT %t/codex-ssh-agent/agent.sock ${config.home.homeDirectory}/.ssh/codex-agent.sock";
+      RuntimeDirectory = "codex-ssh-agent";
+      RuntimeDirectoryMode = "0700";
+      UMask = "0077";
+    };
+  };
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
     settings."codex.microvm" = {
       User = "alkade";
-      ForwardAgent = true;
+      ForwardAgent = "${config.home.homeDirectory}/.ssh/codex-agent.sock";
+      # An existing multiplexed connection could still forward the old agent.
+      ControlPath = "none";
     };
   };
 

@@ -11,10 +11,20 @@ let
     runtimeInputs = [ pkgs.coreutils ];
     text = builtins.readFile ../../../scripts/codex-account;
   };
+  codexSsh = pkgs.writeShellApplication {
+    name = "codex-ssh";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.openssh
+      pkgs.systemd
+    ];
+    text = builtins.readFile ../../../scripts/codex-ssh;
+  };
 in
 {
   home.packages = with pkgs; [
     codexAccount
+    codexSsh
     inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.bootdev-cli
     clang-tools
     commitizen

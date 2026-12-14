@@ -1,3 +1,4 @@
 /nvim/plugin
 .codex
 .config/hypr/hyprland/this-computer.lua
+/tests/__pycache__/
